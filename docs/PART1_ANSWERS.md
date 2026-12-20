@@ -72,7 +72,16 @@ What I built and my role:
 - **Reliability:** transactional outbox, external calls outside DB transactions, gateway timeouts.
 - **Architecture refactor:** moved ~20 API modules to ports / use cases with characterisation tests
   (recorded request/response cases per module, 0 unintended behaviour changes).
+- **Upgrades and security:** upgraded the API's NestJS and its libraries (now NestJS 11, MikroORM 7); took the
+  web app's `npm audit` from 64 vulnerabilities (4 critical, 22 high) to 0, including the zod 4 migration, with the
+  same type-check and unit-test results as before.
+- **Token handling ("TokenKeeper"):** a front-end adapter that owns the access token in one place: getting it,
+  refreshing it, handling a 401, a page reload and logout.
+- **End-to-end testing:** Playwright suites for the web app, run on desktop and mobile viewports before each PR
+  (onboarding and KYC, catalogues, cart, bulk upload, payments).
+- **V3 technical debt:** audited every API route, removed dead V3 routes and services (with tests guarding each
+  removal) and moved V4 flows off the V3 tables.
 - **AI engineering setup:** the spec-driven Claude Code workflow, subagents, project rules and RAG
   used daily by me.
 
-TODO (you): add your public GitHub / portfolio link here, if you have one: `<link>`.
+GitHub: https://github.com/hanguyenbinh · this assessment: https://github.com/hanguyenbinh/moviq-seats
