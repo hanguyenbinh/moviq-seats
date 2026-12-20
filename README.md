@@ -6,7 +6,7 @@ confirmed attendee cancels, the first person on the waitlist is promoted automat
 transaction.
 
 The scope is far wider than the brief's "3 hours" (accounts, admin console, Redis cache, outbox, two languages, load
-tests). See [Core vs added scope](#6-core-vs-added-scope) and [Time spent](#7-time-spent).
+tests). See [Core vs added scope](#6-core-vs-added-scope) and [Time spent](#7-time-spent-and-why-the-scope-is-larger-than-3-hours).
 
 **Start here:** [docs/RUNBOOK.md](docs/RUNBOOK.md) (clone, run with one command `node scripts/start.mjs`, try, test,
 troubleshoot) and [docs/SYSTEM.md](docs/SYSTEM.md) (the system and its features).
@@ -214,11 +214,30 @@ outbox with relay, worker and consumers; in-app notifications; Redis cache; rate
 delete; admin console; English and Vietnamese; unit, integration and end-to-end tests with a coverage gate; k6 load
 tests with data checks.
 
-## 7. Time spent
+## 7. Time spent, and why the scope is larger than 3 hours
 
-Real time compared with the brief's 3 hours: **TBD by the author.** `research.md` (R§17) carries a planning estimate
-of 30-40 hours for 148 tasks; it was never measured, so it is not a result. The wider scope is a deliberate choice of
-the author (`spec.md` Assumptions).
+**My own time: under 1 hour.** I wrote the requirements, made the design decisions, and answered the clarifying
+questions. Everything else (spec, plan, code, tests, review, load tests, documents) was done by Claude Code agents
+working from that plan: about 13 hours of active work, about 21 hours elapsed over two days (2026-12-19 to
+2026-12-20), measured from the session logs. The core brief (events, sign-up, waitlist, promotion, seed data,
+one-command run, tests) is only a small part of that.
+
+**Why the scope is larger.** I was not sure what you expect to see in 3 hours, so I kept the number of features small
+but built them the way I design systems at work. A shortcut is fine when a client needs something delivered fast;
+otherwise I implement the basics that every production system needs:
+
+- **Idempotency** on every write, so a retried request never acts twice (R§5).
+- **A transactional outbox**, so a change and its side effects are never lost or done twice (R§7).
+- **Retries with limits**: automatic only where it is safe, with back-off and a maximum (the outbox relay gives up
+  after 8 attempts; the web client's limits are in `web/src/api/retry.ts`).
+- **Checked input and output**: every request body is validated against a typed DTO and unknown fields are refused;
+  every response and error follows one written contract (`specs/001-seats-app/contracts/api.md`), and the error codes
+  are shared with the web app.
+- **Concurrency safety, cache consistency, rate limits, soft delete and migrations**, with tests for each.
+
+**What is simplified on purpose.** Authentication uses a plain JWT signed by the API, with revocation through a token
+version (§4). In production I would follow OAuth 2.0 / OpenID Connect with a separate identity provider. The other
+items left out are in §10.
 
 ## 8. AI usage notes
 
