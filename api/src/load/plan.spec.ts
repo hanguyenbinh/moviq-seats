@@ -1,4 +1,4 @@
-import { L2, L3, L9, parseUserEmail, planFor, SCENARIO_NAMES, userEmail, validatePlan } from './plan';
+import { L10, L2, L3, L9, l10Settings, l10Users, parseUserEmail, planFor, SCENARIO_NAMES, userEmail, validatePlan } from './plan';
 
 describe('load plan (R§18)', () => {
   it.each(SCENARIO_NAMES)('%s: the plan is valid and every event has an owner', (name) => {
@@ -26,6 +26,27 @@ describe('load plan (R§18)', () => {
     const p = planFor('L3');
     expect(p.events).toHaveLength(L3.events);
     expect(p.events.every((e) => e.confirmed?.count === e.capacity && (e.waitlisted?.count ?? 0) > 0)).toBe(true);
+  });
+
+  it('L10: defaults 500 requests per second for 60 s; 80% are sign-ups, one user each', () => {
+    expect(l10Settings({})).toEqual({ rps: 500, durationSec: 60 });
+    expect(l10Users(500, 60)).toBe(24000);
+    const p = planFor('L10');
+    expect(p.events).toMatchObject([{ key: 'hot', capacity: L10.capacity }]);
+    expect(p.groups.find((g) => g.name === 'users')).toMatchObject({ count: l10Users(L10.defaultRps, L10.defaultDurationSec), token: true });
+  });
+
+  it('L10: RPS and DURATION (seconds or "Ns" / "Nm") size the users', () => {
+    expect(l10Settings({ RPS: '2000', DURATION: '2m' })).toEqual({ rps: 2000, durationSec: 120 });
+    expect(l10Settings({ RPS: '1000', DURATION: '45s' })).toEqual({ rps: 1000, durationSec: 45 });
+    expect(l10Settings({ RPS: '300', DURATION: '30' })).toEqual({ rps: 300, durationSec: 30 });
+    expect(l10Users(2000, 120)).toBe(192000);
+  });
+
+  it('validation: L10 refuses a missing, zero, negative or non-numeric rate or duration by using the defaults', () => {
+    expect(l10Settings({ RPS: '0', DURATION: '-5s' })).toEqual({ rps: 500, durationSec: 60 });
+    expect(l10Settings({ RPS: 'fast', DURATION: 'soon' })).toEqual({ rps: 500, durationSec: 60 });
+    expect(l10Settings({ RPS: '', DURATION: '' })).toEqual({ rps: 500, durationSec: 60 });
   });
 
   it('L6: users only (they log in), no events, no tokens', () => {

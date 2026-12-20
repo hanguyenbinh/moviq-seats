@@ -121,11 +121,39 @@ L8 is the full 30 minutes of R§18 (not shortened). L8 memory: the anon baseline
 The `load` profile is x 50 of the default limits (R§11). Scenarios that put thousands of users behind one IP exceed them (see section 4), so those scenarios use
 several k6 containers. This is a property of the test setup, not an app bug.
 
+### 5.3 L10: a fixed request rate on one hot event (2026-12-20)
+
+L10 sends `RPS` requests every second for `DURATION` (k6 `constant-arrival-rate`, 5 containers): 80% are sign-ups to **one**
+event (capacity 500), each from a different user with a token, 20% are reads (event list, event page). Profile `stress`
+(limits x 1000, nginx 20,000 r/s), so the limiter is out of the way. Script `load/l10-rate.js`; plan `api/src/load/plan.ts` (`L10`).
+
+| Run | Asked | Reached | Requests | Stored sign-ups | Server 5xx (not 503) | 503 BUSY_RETRY | Not started (k6 busy) | Data checks |
+|---|---|---|---|---|---|---|---|---|
+| 500 /s, before the nginx fix | 500 /s | 500 /s | 44,991 | not counted | 12,117 (nginx 500) | 20,138 | 3,728 | 0 violations, 0 cache mismatches |
+| 500 /s | 500 /s | 356 /s | 32,019 | not counted | 0 | most of the 68% failed | 16,358 | 0 violations, 0 cache mismatches |
+| 2,000 /s | 2,000 /s | 586 /s | 52,792 | 3,788 (500 confirmed, 3,288 waitlisted) in ~100 s | 2,544 (nginx 502, 60 s timeout) | most of the 89% failed | 95,090 | 0 violations, 0 cache mismatches |
+
+Findings:
+1. **nginx connection limit (fixed).** The image default of 1,024 connections per worker ran out (`worker_connections are not enough`)
+   and nginx answered 500. `web/Dockerfile` now sets `worker_connections 8192` and `worker_rlimit_nofile 20000`; the re-run had 0 such errors.
+2. **One event row is the ceiling.** Every sign-up to an event takes that event's row lock (`SELECT ... FOR UPDATE`, the overbooking guard).
+   When the queue for the lock is longer than `LOCK_TIMEOUT_MS` (5 s), the API answers 503 `BUSY_RETRY` by design and the client retries.
+   L1 (2,000 sign-ups as one burst) stored about 120 sign-ups per second on one event; at a sustained 2,000 /s the queue never empties,
+   most waits time out, and only about 37 sign-ups per second are stored. The system **stays correct** (no overbooking, no duplicate spot,
+   cache = DB) but sheds most of the load.
+3. **2,000 requests per second on one event is not supported** on this design and machine. Spread over many events (each its own lock)
+   or reads only, the limit is higher; not measured here.
+
+Ways to raise the one-event ceiling (none done, each is a design change): a waiting room / queue in front of a hot event (Redis or a job
+queue serialises sign-ups, the user gets "you're in the queue"); fail fast instead of waiting 5 s (a shorter lock timeout or `NOWAIT`,
+so the queue doesn't grow); batch sign-ups per event in one transaction; split capacity over several counter rows.
+
 ## 6. Reproduce
 
 ```
 node scripts/load-run.mjs L1            # L2 L3 L4 L5 L8 L9 the same way
 LOAD_PROFILE=limits node scripts/load-run.mjs L6
+RPS=2000 DURATION=60s node scripts/load-run.mjs L10   # fixed rate; defaults 500 /s, 60 s
 SKIP_BUILD=1 RAMP=2m HOLD=1m DURATION=3m ADMIN_OPS=toggle,delete,bulkusers node scripts/load-run.mjs L9   # shortened / bisect
 ```
 

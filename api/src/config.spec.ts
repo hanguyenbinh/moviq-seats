@@ -112,6 +112,14 @@ describe('assertConfig hardening', () => {
     }
   });
 
+  it('happy: the stress profile (L10) is accepted outside production', () => {
+    expect(() => assertConfig(loadConfig({ ...good, NODE_ENV: 'load', RATE_LIMIT_PROFILE: 'stress' }))).not.toThrow();
+  });
+
+  it('negative: production refuses the stress profile', () => {
+    expect(() => assertConfig(loadConfig({ ...prod, RATE_LIMIT_PROFILE: 'stress' }))).toThrow(/RATE_LIMIT_PROFILE stress/);
+  });
+
   it('negative: production refuses the test, e2e and load profiles; default and limits pass', () => {
     for (const p of ['test', 'e2e', 'load']) {
       expect(() => assertConfig(loadConfig({ ...prod, RATE_LIMIT_PROFILE: p }))).toThrow(/RATE_LIMIT_PROFILE/);

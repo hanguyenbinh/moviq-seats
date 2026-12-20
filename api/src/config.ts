@@ -70,7 +70,7 @@ export function assertConfig(config: AppConfig): void {
     problems.push(`RATE_LIMIT_PROFILE must be one of ${RATE_LIMIT_PROFILES.join(', ')}`);
   }
   if (config.nodeEnv === 'production') {
-    if (['test', 'e2e', 'load'].includes(config.rateLimitProfile)) {
+    if (['test', 'e2e', 'load', 'stress'].includes(config.rateLimitProfile)) {
       problems.push(`RATE_LIMIT_PROFILE ${config.rateLimitProfile} is not allowed in production`);
     }
     if (config.jwtSecret.startsWith('change-me')) problems.push('JWT_SECRET must not start with change-me in production');

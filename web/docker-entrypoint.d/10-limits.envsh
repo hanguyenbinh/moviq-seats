@@ -2,6 +2,7 @@
 # Sourced by the nginx image entrypoint before templates are rendered: maps RATE_LIMIT_PROFILE (R§11) to nginx limits.
 case "${RATE_LIMIT_PROFILE:-default}" in
   test|e2e) export LIMIT_RATE=2000 LIMIT_BURST=4000 LIMIT_CONN=5000 ;;
+  stress)   export LIMIT_RATE=20000 LIMIT_BURST=40000 LIMIT_CONN=20000 ;;
   load)     export LIMIT_RATE=1000 LIMIT_BURST=2000 LIMIT_CONN=2500 ;;
   *)        export LIMIT_RATE=20 LIMIT_BURST=40 LIMIT_CONN=50 ;;
 esac

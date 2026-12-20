@@ -21,10 +21,12 @@ test('mergeShards: counts and rates add up, percentiles are the worst shard, thr
 });
 
 test('every scenario names a script and a source-IP count the compose file can serve (5 k6 services)', () => {
-  assert.deepEqual(Object.keys(SCENARIOS), ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L8', 'L9']);
+  assert.deepEqual(Object.keys(SCENARIOS), ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L8', 'L9', 'L10']);
   for (const s of Object.values(SCENARIOS)) assert.ok(s.shards >= 1 && s.shards <= 5 && s.script.endsWith('.js'));
   assert.equal(SCENARIOS.L6.shards, 5);
   assert.equal(SCENARIOS.L6.profile, 'limits');
+  assert.equal(SCENARIOS.L10.profile, 'stress');
+  assert.equal(SCENARIOS.L10.shards, 5);
 });
 
 // C12: a run passes only with a summary from every shard and, for L8, a soak verdict.

@@ -1,9 +1,10 @@
 // Drives one k6 scenario end to end (R§18; T141):
-//   node scripts/load-run.mjs <L1|L2|L3|L4|L5|L6|L8|L9>          (L6: LOAD_PROFILE=limits node scripts/load-run.mjs L6)
+//   node scripts/load-run.mjs <L1|L2|L3|L4|L5|L6|L8|L9|L10>      (L6: LOAD_PROFILE=limits node scripts/load-run.mjs L6)
+//   L10 fixed rate: RPS=2000 DURATION=60s node scripts/load-run.mjs L10   (defaults 500 /s, 60 s; profile stress)
 // stop api / worker / web -> setup (DB reset, Redis FLUSHDB, events, users, tokens to the load-data volume) -> start
 // -> wait for /api/health -> k6 (one container per source IP) -> drain -> check-invariants, check-cache, scenario checks.
 // Exit code 0 only when k6 thresholds and every check pass. Raw results: load/results/<scenario>.json.
-// Optional knobs (exported env): RAMP, HOLD (L3, L9), DURATION (L5, L8, L9), ADMIN_OPS (L9), SKIP_BUILD=1.
+// Optional knobs (exported env): RAMP, HOLD (L3, L9), DURATION (L5, L8, L9, L10), ADMIN_OPS (L9), RPS (L10), SKIP_BUILD=1.
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync, existsSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -26,6 +27,7 @@ export const SCENARIOS = {
   L6: { script: 'l6-login-burst.js', shards: 5, checks: [], profile: 'limits' },
   L8: { script: 'l8-soak.js', shards: 1, checks: [], sampler: true },
   L9: { script: 'l9-mixed-admin.js', shards: 4, checks: [] },
+  L10: { script: 'l10-rate.js', shards: 5, checks: [], profile: 'stress' },
 };
 
 /** Merges the per-container summaries (one source IP each) into one row: sums for counts and rates, worst shard for percentiles. */
@@ -130,7 +132,9 @@ async function main() {
     console.error(`usage: node scripts/load-run.mjs <${Object.keys(SCENARIOS).join('|')}>`);
     process.exit(64);
   }
-  const profile = process.env.LOAD_PROFILE ?? 'load';
+  // L10 needs its own profile; it is the default for L10 only (L6 still asks for LOAD_PROFILE=limits explicitly).
+  const profile = process.env.LOAD_PROFILE ?? (name === 'L10' ? 'stress' : 'load');
+  process.env.LOAD_PROFILE = profile; // docker-compose.load.yml reads it
   if (sc.profile && profile !== sc.profile) {
     console.error(`${name} needs LOAD_PROFILE=${sc.profile} (R§18); got "${profile}"`);
     process.exit(64);
@@ -141,7 +145,8 @@ async function main() {
   if (!process.env.SKIP_BUILD) await must('build', compose(['build', 'api', 'web']));
   await must('stop', compose(['stop', 'api', 'worker', 'web']));
   await must('db + redis up', compose(['up', '-d', '--wait', 'db', 'redis']));
-  const setup = await must('setup', compose(['run', '--rm', '--no-deps', '-T', 'api', 'node', 'dist/load/setup.js', name]));
+  const knobs = ['RAMP', 'HOLD', 'DURATION', 'ADMIN_OPS', 'RPS'].filter((k) => process.env[k]).flatMap((k) => ['-e', `${k}=${process.env[k]}`]);
+  const setup = await must('setup', compose(['run', '--rm', '--no-deps', '-T', ...knobs, 'api', 'node', 'dist/load/setup.js', name]));
   result.setup = setup.stdout.trim();
   console.log(result.setup);
   await must('start', compose(['up', '-d', '--wait', 'api', 'worker', 'web']));
@@ -156,7 +161,7 @@ async function main() {
     sampler = spawn('node', ['load/sample-stats.mjs', '--out', samplesFile, '--interval-s', process.env.SAMPLE_INTERVAL_S ?? '60'], { cwd: ROOT, stdio: 'inherit' });
   }
 
-  const passEnv = ['RAMP', 'HOLD', 'DURATION', 'ADMIN_OPS'].filter((k) => process.env[k]).flatMap((k) => ['-e', `${k}=${process.env[k]}`]);
+  const passEnv = knobs;
   console.log(`k6 ${sc.script}: ${sc.shards} container(s) ...`);
   const k6Start = Date.now();
   const runs = Array.from({ length: sc.shards }, (_, i) =>
