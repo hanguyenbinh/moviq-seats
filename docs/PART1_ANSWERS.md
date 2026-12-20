@@ -1,4 +1,4 @@
-# Part 1 — Written questions (draft, 2026-12-19)
+# Part 1 — Written questions (2026-12-19)
 
 Context for all answers: since mid-2026 I have worked as a fullstack engineer on **Linkz Asia**
 (a B2B commerce and payments platform for Southeast Asian SMEs: catalogues, orders, invoices,

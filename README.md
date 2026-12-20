@@ -242,12 +242,28 @@ items left out are in §10.
 
 ## 8. AI usage notes
 
-TBD by the author. The brief asks for 2-3 moments where AI output was rejected, corrected or changed a lot, and what
-was checked by hand. The decision and review documents under `docs/review/` hold facts for it.
+I wrote the requirements and the design rules; AI agents (Claude Code) wrote the spec, plan, tasks, code and tests from
+them. Nothing counted as done without a test run, every task was test-first, and an independent reviewer agent read
+every changed file (50 findings: 34 fixed with a failing test first, 16 kept with written reasons,
+`docs/review/2026-12-20-independent-review.md`). Three moments where the output was wrong and was changed:
+
+1. **Tests passed, the product was hard to use.** The first build had no navigation (no Sign in, Account, Admin or
+   Sign out links), and every test still passed. Found in review; a header with these links was added, with tests.
+   Lesson: green tests do not prove the app is usable, so I also looked at it in the browser.
+2. **A security hole under concurrency.** The login and password-change lockout checked the failure counter and only
+   then recorded the attempt, so a parallel burst could try about 60 passwords per window instead of 5. Replaced with an
+   atomic reservation in Redis before the password check, and a test that sends 6 wrong attempts at once (5 checked, 1 refused).
+3. **A wrong test, not wrong code.** A new outbox-retention test expected 3 deleted rows and got 507. Checking the cause
+   showed the test's own data setup was wrong (a bulk insert returned one id, not all of them), so the setup was fixed
+   and the correct code was left unchanged.
+
+Checked by hand: the concurrency rules (lock, waitlist order, promotion) against the brief, the API walkthrough in the
+runbook, the app in a real browser (headed end-to-end run), and every number quoted in these documents against the
+result files.
 
 ## 9. Part 1 answers
 
-Written answers to the four questions of Part 1: `docs/PART1_ANSWERS.md` (draft). Analysis of Part 2:
+Written answers to the four questions of Part 1: `docs/PART1_ANSWERS.md`. Analysis of Part 2:
 `docs/PART2_ANALYSIS.md`.
 
 ## 10. Not done
