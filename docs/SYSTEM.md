@@ -84,7 +84,8 @@ translates them. A test fails the build if a text exists in one language and not
 | Nothing is hard-deleted | cancelling sets a status; deleting a user anonymises them |
 
 Concurrency is tested against real Postgres and Redis (`api/test/int/consistency.int-spec.ts`), and under load with
-k6 (up to 2,000 users on one event, see [LOAD_TEST.md](LOAD_TEST.md)).
+k6 (up to 2,000 users on one event, see [LOAD_TEST.md](LOAD_TEST.md)). A stress test at a fixed rate (L10, [STRESS_TEST.md](STRESS_TEST.md)) shows the
+limit: one event saves about 120 sign-ups per second; above that the API answers 503 "busy, retry", and the data stays correct.
 
 ## 4. Architecture
 

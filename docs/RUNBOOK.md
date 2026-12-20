@@ -143,7 +143,7 @@ Where to start reading:
 | Web app | `web/src/` (pages, `api/` client, `i18n/en` and `i18n/vi`) |
 | Concurrency tests | `api/test/int/consistency.int-spec.ts` |
 | Review and open decisions | `docs/review/2026-12-20-independent-review.md`, `docs/review/2026-12-20-decisions-for-review.md` |
-| Load results | [LOAD_TEST.md](LOAD_TEST.md), `load/results/` |
+| Load results | [LOAD_TEST.md](LOAD_TEST.md), [STRESS_TEST.md](STRESS_TEST.md), `load/results/` |
 
 Useful while reviewing:
 
@@ -171,7 +171,7 @@ cd e2e && npm ci && npx playwright install chromium && cd ..
 | Lint and types | `cd api && npm run lint && npx tsc --noEmit`; `cd web && npm run lint && npx tsc --noEmit` | nothing else |
 | End to end (Playwright) | `docker compose -f docker-compose.yml -f docker-compose.e2e.yml up -d --build --wait`, then in `e2e/`: `E2E_LANG=en npx playwright test` and `E2E_LANG=vi npx playwright test`, then `docker compose -f docker-compose.yml -f docker-compose.e2e.yml down -v` | port 8080 free; **wipes local data** |
 | Smoke (fresh start under 5 minutes) | `node scripts/smoke.mjs` | **wipes local data** |
-| Load (k6 in Docker) | `node scripts/load-run.mjs L1` (scenarios L1–L9, see [LOAD_TEST.md](LOAD_TEST.md)) | several minutes each |
+| Load (k6 in Docker) | `node scripts/load-run.mjs L1` (scenarios L1–L9, see [LOAD_TEST.md](LOAD_TEST.md)); stress test at a fixed rate: `RPS=2000 node scripts/load-run.mjs L10` (default 500 /s, see [STRESS_TEST.md](STRESS_TEST.md)) | several minutes each |
 
 Integration tests must run with `--runInBand` (one at a time): they share one database.
 

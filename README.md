@@ -189,6 +189,7 @@ Run from the repository root; each `cd` is in a subshell.
 | End to end | Playwright against the whole compose stack, once in English and once in Vietnamese | `docker compose -f docker-compose.yml -f docker-compose.e2e.yml up -d --build --wait`, then `(cd e2e && E2E_LANG=en npx playwright test)` and `(cd e2e && E2E_LANG=vi npx playwright test)`, then `docker compose -f docker-compose.yml -f docker-compose.e2e.yml down -v` |
 | Smoke | fresh `docker compose` start, health and seed visible, elapsed time | `node scripts/smoke.mjs` |
 | Load | k6 scenarios L1-L9 (2,000 users on one event, cancel storm, mixed, retry storm, polling, login burst, soak, admin mix), each followed by automatic data checks | `node scripts/load-run.mjs <scenario>`, for example `L1`; for L6: `LOAD_PROFILE=limits node scripts/load-run.mjs L6`. Scenarios: R§18; results: `docs/LOAD_TEST.md` (written after the load run) |
+| Stress | L10: a fixed number of requests per second (default 500), 80% sign-ups to one event, then the same data checks | `RPS=2000 node scripts/load-run.mjs L10`; results and findings: [docs/STRESS_TEST.md](docs/STRESS_TEST.md) |
 
 The most important tests are the concurrency ones (`api/test/int/consistency.int-spec.ts`, matrix R§19): many people
 signing up for the last seats, cancel against sign-up, admin edits against sign-ups, user deletion against promotion,

@@ -1,6 +1,7 @@
 # Load test results (R§18, T141-T143)
 
 Run on 2026-12-20, one run per scenario, `node scripts/load-run.mjs <scenario>` (L6: `LOAD_PROFILE=limits node scripts/load-run.mjs L6`).
+L10 (a fixed request rate, the stress test: `RPS=2000 node scripts/load-run.mjs L10`) is in section 5.3 and in full in [STRESS_TEST.md](STRESS_TEST.md).
 Raw results (every k6 container's summary, the check output, the L8 samples): `load/results/<scenario>.json`.
 Numbers below are copied from those files. They are **indicative only**: one laptop runs k6, nginx, 2 api, 2 worker, Postgres and
 Redis together (R§17 "Laptop k6 numbers").
@@ -50,6 +51,8 @@ Redis together (R§17 "Laptop k6 numbers").
 | L6 limits (profile `limits`) | 500 (5 x 100), logins spread over 10 s | 10.0 s | 50.1 | 51.8 / 56.1 | 90.00 (450 x 429) | 0 | PASS |
 | L8 soak | 500 | 1,805.9 s (30 min, full length) | 124.4 | 15.4 / 24.4 | 1.32 | 0 | PASS |
 | L9 admin mix | 2,000 (4 x 500) + 5 admins, ramp 10 min + hold 2 min | 741.4 s | 116.9 | 22,968 / 27,799 | 13.05 | 0 | PASS on the R§18 thresholds; see 5.1 |
+| L10 stress, 500 /s asked (80% sign-ups to one event) | up to 2,000 (5 containers) | 60 s | 355.7 | 10,302 / 10,507 | 68.15 (mostly 503 BUSY_RETRY) | 0 | FAIL on throughput, data correct; see 5.3 |
+| L10 stress, 2,000 /s asked | up to 4,000 (5 containers) | 60 s | 586.1 | 60,002 / 60,003 | 89.12 | 2,544 (nginx 502) | FAIL on throughput, data correct; see 5.3 |
 
 ### 3.1 Thresholds (R§18) and checks
 
@@ -123,6 +126,8 @@ several k6 containers. This is a property of the test setup, not an app bug.
 
 ### 5.3 L10: a fixed request rate on one hot event (2026-12-20)
 
+Full write-up: [STRESS_TEST.md](STRESS_TEST.md).
+
 L10 sends `RPS` requests every second for `DURATION` (k6 `constant-arrival-rate`, 5 containers): 80% are sign-ups to **one**
 event (capacity 500), each from a different user with a token, 20% are reads (event list, event page). Profile `stress`
 (limits x 1000, nginx 20,000 r/s), so the limiter is out of the way. Script `load/l10-rate.js`; plan `api/src/load/plan.ts` (`L10`).
@@ -136,8 +141,9 @@ event (capacity 500), each from a different user with a token, 20% are reads (ev
 Findings:
 1. **nginx connection limit (fixed).** The image default of 1,024 connections per worker ran out (`worker_connections are not enough`)
    and nginx answered 500. `web/Dockerfile` now sets `worker_connections 8192` and `worker_rlimit_nofile 20000`; the re-run had 0 such errors.
-2. **One event row is the ceiling.** Every sign-up to an event takes that event's row lock (`SELECT ... FOR UPDATE`, the overbooking guard).
-   When the queue for the lock is longer than `LOCK_TIMEOUT_MS` (5 s), the API answers 503 `BUSY_RETRY` by design and the client retries.
+2. **One event is the ceiling.** Every sign-up to an event waits for a per-event queue in each API process (8 at a time, at most
+   `ADMISSION_WAIT_MS` = 10 s) and for that event's row lock (`SELECT ... FOR UPDATE`, the overbooking guard, at most `LOCK_TIMEOUT_MS` = 5 s).
+   When a wait runs out, the API answers 503 `BUSY_RETRY` by design and the client retries (the 503s were not split by cause).
    L1 (2,000 sign-ups as one burst) stored about 120 sign-ups per second on one event; at a sustained 2,000 /s the queue never empties,
    most waits time out, and only about 37 sign-ups per second are stored. The system **stays correct** (no overbooking, no duplicate spot,
    cache = DB) but sheds most of the load.
