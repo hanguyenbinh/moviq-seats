@@ -17,6 +17,7 @@ import { NotificationsBell } from './notifications/NotificationsBell';
 import { NotificationsPage } from './notifications/NotificationsPage';
 import { NotificationsProvider } from './notifications/NotificationsProvider';
 import './i18n';
+import './styles.css';
 
 const queryClient = new QueryClient();
 

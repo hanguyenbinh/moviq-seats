@@ -177,6 +177,10 @@ Integration tests must run with `--runInBand` (one at a time): they share one da
 
 On Windows PowerShell, set variables like this: `$env:E2E_LANG='en'; npx playwright test`.
 
+To **watch** the end-to-end tests in a real browser window: `npx playwright test --headed`, slowed down with
+`E2E_SLOWMO=400` (milliseconds per action), for example `$env:E2E_SLOWMO='400'; npx playwright test --headed`.
+`npx playwright show-report playwright-report/en` opens the last report.
+
 ## 8. Troubleshooting
 
 | Symptom | Cause | Fix |

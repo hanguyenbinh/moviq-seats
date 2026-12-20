@@ -1,0 +1,350 @@
+/* Global app styles: a simple, clean look for every page. Plain CSS, no framework.
+   Colors keep text contrast >= 4.5:1 on white (as admin.css): text #1a1a1a, primary #0b4f9c, danger #8a1c1c,
+   muted #4a5160 (8.0:1). Element rules use :where() (zero specificity), so page and admin classes always win. */
+
+:root {
+  --text: #1a1a1a;
+  --muted: #4a5160;
+  --primary: #0b4f9c;
+  --primary-hover: #083d79;
+  --primary-soft: #e6effa;
+  --danger: #8a1c1c;
+  --danger-soft: #fbeaea;
+  --success: #1d5e2c;
+  --success-soft: #e7f4ea;
+  --border: #d6dae1;
+  --surface: #ffffff;
+  --page: #f5f7fa;
+  --radius: 8px;
+  --shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 1px 3px rgb(16 24 40 / 10%);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--page);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+:where(h1) {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+:where(h2) {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+:where(h3) {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+:where(p) {
+  margin: 0 0 0.5rem;
+}
+
+:where(a) {
+  color: var(--primary);
+}
+:where(a:hover) {
+  color: var(--primary-hover);
+}
+
+:where(:focus-visible) {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.app-header .app-name {
+  margin-right: auto;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+.app-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+}
+.app-header nav a {
+  font-weight: 500;
+  text-decoration: none;
+}
+.app-header nav a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Page body ---------- */
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.event-list-page,
+.event-page,
+.manage-page,
+.create-event-page,
+.notifications-page,
+.account-page,
+.auth-page {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+.auth-page,
+.create-event-page {
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+/* Event list: one card per event. */
+.event-list-page > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.event-list-page > ul > li {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.event-list-page > ul > li:hover {
+  border-color: var(--primary);
+}
+.event-list-page > ul > li > a {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.event-list-page > ul > li > p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Event page and manage page. */
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0 0 1rem;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+  font-weight: 500;
+}
+.event-page ul,
+.event-page ol,
+.manage-page ul,
+.manage-page ol,
+.notifications-page ul,
+.registrations {
+  padding-left: 1.25rem;
+}
+.event-page li,
+.manage-page li,
+.notifications-page li {
+  padding: 0.25rem 0;
+}
+.sign-up {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--page);
+}
+
+/* ---------- Forms ---------- */
+:where(form) {
+  display: grid;
+  gap: 1rem;
+}
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+.field label,
+:where(label) {
+  font-weight: 500;
+}
+.field-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+:where(input:not([type='checkbox'], [type='radio']), select, textarea) {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid #8a93a3;
+  border-radius: 6px;
+}
+:where(input, select, textarea):focus-visible {
+  border-color: var(--primary);
+}
+:where(input[aria-invalid='true'], select[aria-invalid='true'], textarea[aria-invalid='true']) {
+  border-color: var(--danger);
+}
+.field-error {
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+/* ---------- Buttons ---------- */
+:where(button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  cursor: pointer;
+}
+:where(button:hover:not(:disabled)) {
+  background: var(--primary-hover);
+}
+:where(button:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+:where(button.danger) {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+.app-header select {
+  width: auto;
+  padding: 0.35rem 0.5rem;
+}
+.app-header nav button {
+  padding: 0.35rem 0.8rem;
+  color: var(--primary);
+  background: var(--surface);
+}
+.app-header nav button:hover:not(:disabled) {
+  color: #fff;
+  background: var(--primary);
+}
+
+/* ---------- Messages ---------- */
+.banner,
+.notice {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--primary-soft);
+}
+:where([role='alert']) {
+  color: var(--danger);
+}
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 999px;
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.toasts {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  display: grid;
+  gap: 0.5rem;
+  max-width: 22rem;
+}
+.toasts > * {
+  padding: 0.75rem 1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+}
+.error-fallback {
+  max-width: 32rem;
+  margin: 3rem auto;
+  padding: 1.5rem;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* ---------- Tables (outside the admin console) ---------- */
+:where(table) {
+  width: 100%;
+  border-collapse: collapse;
+}
+:where(th, td) {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+:where(th) {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  main {
+    padding: 1rem;
+  }
+  .event-list-page,
+  .event-page,
+  .manage-page,
+  .create-event-page,
+  .notifications-page,
+  .account-page,
+  .auth-page {
+    padding: 1rem;
+  }
+  .app-header {
+    padding: 0.75rem 1rem;
+  }
+}
