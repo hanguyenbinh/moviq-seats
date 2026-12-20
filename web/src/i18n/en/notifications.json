@@ -1,0 +1,12 @@
+{
+  "confirmed": "You are confirmed for “{eventTitle}” on {startsAt}.",
+  "waitlisted": "You are on the waitlist for “{eventTitle}”, position {position, number}.",
+  "promoted": "You were promoted: you now have a seat at “{eventTitle}” on {startsAt}.",
+  "removedByAdmin": "An administrator removed you from “{eventTitle}”.",
+  "eventCancelled": "“{eventTitle}” on {startsAt} was cancelled.",
+  "bell": "{count, plural, =0 {Notifications} other {Notifications, # unread}}",
+  "empty": "You have no notifications yet.",
+  "markRead": "Mark as read",
+  "markAllRead": "Mark all as read",
+  "loadMore": "Load more"
+}

@@ -1,0 +1,6 @@
+{
+  "labels": { "deleted": "Người dùng đã xóa" },
+  "users": ["ID", "Tên", "Email", "Vai trò", "Trạng thái", "Ngày tạo"],
+  "events": ["ID", "Tiêu đề", "Bắt đầu lúc", "Sức chứa", "Đã xác nhận", "Danh sách chờ", "Trạng thái", "Người tổ chức", "Tỷ lệ lấp đầy"],
+  "registrations": ["ID", "ID người dùng", "Tên", "Email", "Trạng thái", "Ngày tạo"]
+}

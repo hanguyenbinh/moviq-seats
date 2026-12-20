@@ -1,0 +1,23 @@
+{
+  "required": "This field is required.",
+  "string": "Must be text.",
+  "minLength": "Must be at least {min, number} characters.",
+  "maxLength": "Must be at most {max, number} characters.",
+  "email": "Must be a valid email.",
+  "uuid": "Must be a valid id.",
+  "integer": "Must be a whole number.",
+  "min": "Must be at least {min, number}.",
+  "max": "Must be at most {max, number}.",
+  "oneOf": "Must be one of the allowed values.",
+  "dateTime": "Must be a valid date and time.",
+  "maxFuture": "Must be within {days, number} days from now.",
+  "passwordBytes": "Password is too long.",
+  "arraySize": "Choose between {min, number} and {max, number} items.",
+  "unique": "Items must not repeat.",
+  "unknownField": "This field is not allowed.",
+  "atLeastOneField": "Change at least one field.",
+  "malformedJson": "The request body is not valid JSON.",
+  "cursor": "The page link is not valid.",
+  "sort": "This sort order is not allowed.",
+  "keyFormat": "The retry key is not valid."
+}

@@ -1,0 +1,61 @@
+{
+  "appName": "Seats",
+  "close": "Close",
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "back": "Back",
+  "language": "Language",
+  "languages": {
+    "en": "English",
+    "vi": "Tiếng Việt"
+  },
+  "notifications": "Notifications",
+  "nav": {
+    "label": "Main menu",
+    "register": "Register",
+    "createEvent": "Create event",
+    "account": "Account",
+    "admin": "Admin"
+  },
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you asked for does not exist.",
+    "home": "Go to the home page"
+  },
+  "forbidden": {
+    "title": "No access",
+    "body": "You do not have permission to see this page.",
+    "home": "Go to the home page"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "loginTitle": "Sign in",
+    "registerTitle": "Create an account",
+    "register": "Create account",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "unknownOutcome": "We could not confirm the result. Check your account or try signing in."
+  },
+  "account": {
+    "title": "Your account",
+    "passwordSection": "Password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "changePassword": "Change password",
+    "passwordChanged": "Your password was changed.",
+    "mustChange": "Please change your password before you continue.",
+    "logoutEverywhere": "Log out everywhere",
+    "logoutEverywhereHelp": "Signs you out on every device, this one too."
+  },
+  "loading": "Loading…",
+  "crash": {
+    "title": "Something went wrong",
+    "body": "The page could not be shown. Reload it or go back to the home page.",
+    "reload": "Reload the page"
+  },
+  "retry": "Try again"
+}

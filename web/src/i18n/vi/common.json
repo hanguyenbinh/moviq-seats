@@ -1,0 +1,61 @@
+{
+  "appName": "Seats",
+  "close": "Đóng",
+  "confirm": "Xác nhận",
+  "cancel": "Hủy",
+  "back": "Quay lại",
+  "language": "Ngôn ngữ",
+  "languages": {
+    "en": "English",
+    "vi": "Tiếng Việt"
+  },
+  "notifications": "Thông báo",
+  "nav": {
+    "label": "Menu chính",
+    "register": "Đăng ký",
+    "createEvent": "Tạo sự kiện",
+    "account": "Tài khoản",
+    "admin": "Quản trị"
+  },
+  "signIn": "Đăng nhập",
+  "signOut": "Đăng xuất",
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "body": "Trang bạn yêu cầu không tồn tại.",
+    "home": "Về trang chủ"
+  },
+  "forbidden": {
+    "title": "Không có quyền",
+    "body": "Bạn không có quyền xem trang này.",
+    "home": "Về trang chủ"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Mật khẩu",
+    "name": "Tên",
+    "loginTitle": "Đăng nhập",
+    "registerTitle": "Tạo tài khoản",
+    "register": "Tạo tài khoản",
+    "noAccount": "Chưa có tài khoản?",
+    "haveAccount": "Đã có tài khoản?",
+    "unknownOutcome": "Chưa xác nhận được kết quả. Hãy kiểm tra tài khoản hoặc thử đăng nhập."
+  },
+  "account": {
+    "title": "Tài khoản của bạn",
+    "passwordSection": "Mật khẩu",
+    "currentPassword": "Mật khẩu hiện tại",
+    "newPassword": "Mật khẩu mới",
+    "changePassword": "Đổi mật khẩu",
+    "passwordChanged": "Đã đổi mật khẩu.",
+    "mustChange": "Vui lòng đổi mật khẩu trước khi tiếp tục.",
+    "logoutEverywhere": "Đăng xuất trên mọi thiết bị",
+    "logoutEverywhereHelp": "Đăng xuất khỏi mọi thiết bị, kể cả thiết bị này."
+  },
+  "loading": "Đang tải…",
+  "crash": {
+    "title": "Đã xảy ra lỗi",
+    "body": "Không thể hiển thị trang này. Hãy tải lại trang hoặc quay về trang chủ.",
+    "reload": "Tải lại trang"
+  },
+  "retry": "Thử lại"
+}

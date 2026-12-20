@@ -1,0 +1,75 @@
+{
+  "title": "Events",
+  "create": {
+    "heading": "New event",
+    "title": "Title",
+    "startsAt": "Starts at",
+    "capacity": "Seats",
+    "submit": "Create event",
+    "unknownOutcome": "We could not confirm the event was created. Check your events before trying again."
+  },
+  "page": {
+    "organizer": "Organized by {name}",
+    "seatsLeft": "{count, plural, one {# seat left} other {# seats left}}",
+    "cancelled": "Cancelled",
+    "started": "This event has started.",
+    "myConfirmed": "You have a seat.",
+    "myWaitlisted": "You are on the waitlist, position {position, number}.",
+    "attendees": "Attendees",
+    "waitlist": "Waitlist",
+    "noAttendees": "No attendees yet.",
+    "noWaitlist": "Nobody is waiting.",
+    "signInToRegister": "Sign in to register",
+    "loadMore": {
+      "attendees": "Load more attendees",
+      "waitlist": "Load more waitlist"
+    }
+  },
+  "list": {
+    "title": "Upcoming events",
+    "empty": "No upcoming events yet.",
+    "loadMore": "Load more"
+  },
+  "signUp": {
+    "heading": "Sign up",
+    "name": "Name",
+    "email": "Email",
+    "submit": "Sign up",
+    "confirmed": "You are confirmed. See you there!",
+    "waitlisted": "The event is full. You are on the waitlist, position {position, number}."
+  },
+  "cancel": {
+    "open": "Cancel my spot",
+    "title": "Cancel your spot?",
+    "message": "You will lose your spot at “{title}”. If you were confirmed, the next person on the waitlist gets your seat.",
+    "confirm": "Cancel my spot",
+    "keep": "Keep my spot",
+    "done": "Your spot is cancelled.",
+    "donePromoted": "Your spot is cancelled. {name} got your seat."
+  },
+  "manage": {
+    "title": "Manage event",
+    "tabs": {
+      "attendees": "Attendees",
+      "waitlist": "Waitlist",
+      "promotions": "Promotions"
+    },
+    "col": {
+      "position": "Position",
+      "name": "Name",
+      "email": "Email",
+      "reason": "Reason",
+      "promotedAt": "Promoted"
+    },
+    "empty": "Nobody here yet.",
+    "loadMore": "Load more"
+  },
+  "promotionReason": {
+    "CANCEL": "A spot was freed by a cancellation",
+    "ADMIN_REMOVE": "An administrator removed someone",
+    "USER_DELETED": "An account was deleted",
+    "CAPACITY_INCREASE": "The capacity was raised",
+    "SWEEPER": "Automatic catch-up",
+    "EVENT_CANCELLED": "The event was cancelled"
+  }
+}

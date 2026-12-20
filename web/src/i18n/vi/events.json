@@ -1,0 +1,75 @@
+{
+  "title": "Sự kiện",
+  "create": {
+    "heading": "Sự kiện mới",
+    "title": "Tiêu đề",
+    "startsAt": "Bắt đầu lúc",
+    "capacity": "Số chỗ",
+    "submit": "Tạo sự kiện",
+    "unknownOutcome": "Chưa xác nhận được sự kiện đã tạo hay chưa. Hãy kiểm tra danh sách sự kiện trước khi thử lại."
+  },
+  "page": {
+    "organizer": "Người tổ chức: {name}",
+    "seatsLeft": "Còn {count, number} chỗ",
+    "cancelled": "Đã hủy",
+    "started": "Sự kiện đã bắt đầu.",
+    "myConfirmed": "Bạn đã có chỗ.",
+    "myWaitlisted": "Bạn đang trong danh sách chờ, vị trí {position, number}.",
+    "attendees": "Người tham dự",
+    "waitlist": "Danh sách chờ",
+    "noAttendees": "Chưa có người tham dự.",
+    "noWaitlist": "Không có ai đang chờ.",
+    "signInToRegister": "Đăng nhập để đăng ký",
+    "loadMore": {
+      "attendees": "Tải thêm người tham dự",
+      "waitlist": "Tải thêm danh sách chờ"
+    }
+  },
+  "list": {
+    "title": "Sự kiện sắp diễn ra",
+    "empty": "Chưa có sự kiện sắp diễn ra.",
+    "loadMore": "Xem thêm"
+  },
+  "signUp": {
+    "heading": "Đăng ký",
+    "name": "Họ tên",
+    "email": "Email",
+    "submit": "Đăng ký",
+    "confirmed": "Bạn đã có chỗ. Hẹn gặp bạn!",
+    "waitlisted": "Sự kiện đã hết chỗ. Bạn đang trong danh sách chờ, vị trí {position, number}."
+  },
+  "cancel": {
+    "open": "Hủy chỗ của tôi",
+    "title": "Hủy chỗ của bạn?",
+    "message": "Bạn sẽ mất chỗ tại “{title}”. Nếu bạn đã được xác nhận, người đầu tiên trong danh sách chờ sẽ nhận chỗ của bạn.",
+    "confirm": "Hủy chỗ của tôi",
+    "keep": "Giữ chỗ",
+    "done": "Đã hủy chỗ của bạn.",
+    "donePromoted": "Đã hủy chỗ của bạn. {name} đã nhận chỗ của bạn."
+  },
+  "manage": {
+    "title": "Quản lý sự kiện",
+    "tabs": {
+      "attendees": "Người tham dự",
+      "waitlist": "Danh sách chờ",
+      "promotions": "Lượt chuyển chính thức"
+    },
+    "col": {
+      "position": "Vị trí",
+      "name": "Tên",
+      "email": "Thư điện tử",
+      "reason": "Lý do",
+      "promotedAt": "Thời điểm chuyển"
+    },
+    "empty": "Chưa có ai.",
+    "loadMore": "Tải thêm"
+  },
+  "promotionReason": {
+    "CANCEL": "Một chỗ được giải phóng do hủy đăng ký",
+    "ADMIN_REMOVE": "Quản trị viên đã xóa một người",
+    "USER_DELETED": "Một tài khoản đã bị xóa",
+    "CAPACITY_INCREASE": "Sức chứa được tăng lên",
+    "SWEEPER": "Tự động bù chỗ",
+    "EVENT_CANCELLED": "Sự kiện đã bị hủy"
+  }
+}

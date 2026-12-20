@@ -1,0 +1,307 @@
+{
+  "title": "Admin",
+  "nav": {
+    "label": "Admin sections",
+    "dashboard": "Dashboard",
+    "users": "Users",
+    "events": "Events",
+    "messages": "Background messages",
+    "audit": "Audit log"
+  },
+  "deletedUser": "Deleted user",
+  "requestId": "Request id: {id}",
+  "exportNarrow": "Narrow the filter and try again.",
+  "saved": "Saved.",
+  "state": {
+    "loading": "Loading…",
+    "empty": "Nothing to show.",
+    "retry": "Try again"
+  },
+  "filters": {
+    "label": "Filters",
+    "any": "Any",
+    "apply": "Apply filters",
+    "clear": "Clear filters"
+  },
+  "table": {
+    "pagination": "Pagination",
+    "selectAll": "Select all rows on this page",
+    "selectRow": "Select {name}",
+    "selected": "{count, number} selected",
+    "pageInfo": "Page {page, number} of {pages, number} · {total, number} in total",
+    "prev": "Previous page",
+    "next": "Next page",
+    "pageSize": "Rows per page",
+    "loadMore": "Load more"
+  },
+  "drawer": {
+    "close": "Close panel"
+  },
+  "conflict": {
+    "banner": "This record was changed by someone else. Reload to see the current values.",
+    "reload": "Reload"
+  },
+  "bulk": {
+    "label": "Actions for the selected rows",
+    "done": "{count, plural, one {# item done.} other {# items done.}}",
+    "partial": "{ok, number} done, {failed, number} failed: {reasons}",
+    "tooMany": "Select at most {max, number} rows for this action."
+  },
+  "export": {
+    "button": "Export CSV",
+    "done": "The CSV file was downloaded."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "usersHeading": "Users",
+    "eventsHeading": "Events",
+    "registrationsHeading": "Registrations",
+    "messagesHeading": "Background messages",
+    "totalUsers": "Total users",
+    "activeUsers": "Active users",
+    "disabledUsers": "Disabled users",
+    "upcomingEvents": "Upcoming events",
+    "pastEvents": "Past events",
+    "cancelledEvents": "Cancelled events",
+    "fullEvents": "Full events",
+    "waitlistEvents": "Events with a waitlist",
+    "confirmedSpots": "Confirmed spots",
+    "waitlistedSpots": "Waitlisted spots",
+    "signupsToday": "Sign-ups today",
+    "closestToFull": "Events closest to full",
+    "fillRate": "{rate, number, percent} full",
+    "pending": "Pending messages",
+    "failed": "Failed messages",
+    "viewMessages": "View messages"
+  },
+  "users": {
+    "title": "Users",
+    "new": "New user",
+    "filters": {
+      "q": "Search name or email",
+      "role": "Role",
+      "status": "Status",
+      "createdFrom": "Created from",
+      "createdTo": "Created to"
+    },
+    "role": {
+      "USER": "User",
+      "ADMIN": "Admin"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "DISABLED": "Disabled",
+      "DELETED": "Deleted"
+    },
+    "col": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "status": "Status",
+      "createdAt": "Created"
+    },
+    "bulk": {
+      "disable": "Disable",
+      "enable": "Enable",
+      "delete": "Delete"
+    },
+    "confirm": {
+      "disable": {
+        "title": "Disable {count, plural, one {# user} other {# users}}?",
+        "message": "{names} will no longer be able to sign in.",
+        "confirm": "Disable"
+      },
+      "enable": {
+        "title": "Enable {count, plural, one {# user} other {# users}}?",
+        "message": "{names} will be able to sign in again.",
+        "confirm": "Enable"
+      },
+      "delete": {
+        "title": "Delete {count, plural, one {# user} other {# users}}?",
+        "message": "{names} will be anonymised and lose their spots on events that have not started. This cannot be undone.",
+        "confirm": "Delete"
+      },
+      "reset": {
+        "title": "Reset the password of {name}?",
+        "message": "{name} must change the temporary password at the next sign-in and is signed out everywhere.",
+        "confirm": "Reset password"
+      }
+    },
+    "done": {
+      "disable": "User disabled.",
+      "enable": "User enabled.",
+      "delete": "User deleted.",
+      "create": "User created.",
+      "reset": "Password reset."
+    },
+    "drawer": {
+      "titleEdit": "Edit user",
+      "titleCreate": "New user",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "temporaryPassword": "Temporary password",
+      "save": "Save changes",
+      "create": "Create user",
+      "disable": "Disable user",
+      "enable": "Enable user",
+      "delete": "Delete user",
+      "reset": "Reset password",
+      "deletedNote": "This user was deleted. Their data is anonymised and cannot be changed.",
+      "registrations": "Registrations",
+      "noRegistrations": "This user has no registrations.",
+      "colEvent": "Event",
+      "colStatus": "Status",
+      "colCreated": "Signed up"
+    }
+  },
+  "events": {
+    "title": "Events",
+    "new": "New event",
+    "filters": {
+      "q": "Search title",
+      "status": "Status",
+      "from": "Starts from",
+      "to": "Starts to",
+      "organizerId": "Organizer id",
+      "full": "Full only",
+      "hasWaitlist": "With a waitlist only",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "cancelled": "Only cancelled"
+    },
+    "state": {
+      "SCHEDULED": "Scheduled",
+      "CANCELLED": "Cancelled"
+    },
+    "col": {
+      "title": "Title",
+      "startsAt": "Starts",
+      "organizer": "Organizer",
+      "seats": "Seats",
+      "waitlist": "Waitlist",
+      "status": "Status",
+      "fillRate": "Fill rate"
+    },
+    "bulk": {
+      "cancel": "Cancel events"
+    },
+    "confirm": {
+      "cancel": {
+        "title": "Cancel {count, plural, one {# event} other {# events}}?",
+        "message": "{names}: everyone signed up is notified and new sign-ups are refused.",
+        "confirm": "Cancel events"
+      }
+    },
+    "done": {
+      "promoted": "Saved. Promoted from the waitlist: {names}.",
+      "cancel": "Event cancelled.",
+      "create": "Event created."
+    },
+    "drawer": {
+      "titleEdit": "Edit event",
+      "titleCreate": "New event",
+      "title": "Title",
+      "startsAt": "Starts at",
+      "capacity": "Seats",
+      "organizerId": "Organizer id",
+      "organizer": "Organizer",
+      "counts": "{confirmed, number} confirmed, {waitlisted, number} on the waitlist",
+      "save": "Save changes",
+      "create": "Create event",
+      "cancel": "Cancel event"
+    }
+  },
+  "registrations": {
+    "title": "Registrations",
+    "promotions": "Promotion history",
+    "statusPosition": "{status} #{position, number}",
+    "status": {
+      "CONFIRMED": "Confirmed",
+      "WAITLISTED": "Waitlisted",
+      "CANCELLED": "Cancelled"
+    },
+    "filters": {
+      "q": "Search name or email",
+      "status": "Registration status"
+    },
+    "col": {
+      "name": "Name",
+      "email": "Email",
+      "status": "Status",
+      "createdAt": "Signed up",
+      "reason": "Reason",
+      "promotedAt": "Promoted",
+      "actions": "Actions"
+    },
+    "remove": {
+      "label": "Remove {name}"
+    },
+    "bulk": {
+      "remove": "Remove selected"
+    },
+    "confirm": {
+      "remove": {
+        "title": "Remove {count, plural, one {# attendee} other {# attendees}}?",
+        "message": "{names} will lose their spot. If a confirmed spot is freed, the first person on the waitlist gets it.",
+        "confirm": "Remove"
+      }
+    },
+    "add": {
+      "label": "User id to add",
+      "button": "Add user"
+    },
+    "done": {
+      "remove": "Attendee removed.",
+      "removePromoted": "Attendee removed. The next person on the waitlist was promoted.",
+      "addConfirmed": "User added: confirmed.",
+      "addWaitlisted": "User added to the waitlist, position {position, number}."
+    }
+  },
+  "messages": {
+    "title": "Background messages",
+    "filters": {
+      "status": "Status",
+      "consumer": "Consumer",
+      "type": "Type",
+      "from": "Occurred from",
+      "to": "Occurred to"
+    },
+    "status": {
+      "pending": "Pending",
+      "delivered": "Delivered",
+      "dead": "Failed"
+    },
+    "col": {
+      "type": "Type",
+      "consumer": "Consumer",
+      "aggregateId": "Record",
+      "occurredAt": "Occurred",
+      "attempts": "Attempts",
+      "lastError": "Last error",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "retry": "Retry",
+    "retried": "The message will be delivered again."
+  },
+  "audit": {
+    "title": "Audit log",
+    "filters": {
+      "actorId": "Admin id",
+      "action": "Action",
+      "targetType": "Target type",
+      "targetId": "Target id",
+      "from": "From",
+      "to": "To"
+    },
+    "col": {
+      "createdAt": "When",
+      "actor": "Admin",
+      "action": "Action",
+      "target": "Target",
+      "change": "Before → after",
+      "requestId": "Request"
+    }
+  }
+}

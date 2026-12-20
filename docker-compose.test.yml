@@ -1,0 +1,28 @@
+# Postgres and Redis for the host-run Jest int tests (tasks.md header).
+name: seats-test
+
+services:
+  db:
+    image: postgres:16
+    command: ['postgres', '-c', 'max_connections=150', '-c', 'fsync=off', '-c', 'synchronous_commit=off']
+    environment:
+      POSTGRES_USER: seats
+      POSTGRES_PASSWORD: seats
+      POSTGRES_DB: seats_test
+    ports: ['5433:5432']
+    tmpfs: ['/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U seats -d seats_test']
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  redis:
+    image: redis:7
+    command: ['redis-server', '--maxmemory', '256mb', '--maxmemory-policy', 'noeviction', '--appendonly', 'no']
+    ports: ['6380:6379']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 1s
+      timeout: 3s
+      retries: 60

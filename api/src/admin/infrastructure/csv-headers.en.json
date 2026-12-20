@@ -1,0 +1,6 @@
+{
+  "labels": { "deleted": "Deleted user" },
+  "users": ["ID", "Name", "Email", "Role", "Status", "Created at"],
+  "events": ["ID", "Title", "Starts at", "Capacity", "Confirmed", "Waitlist", "Status", "Organizer", "Fill rate"],
+  "registrations": ["ID", "User ID", "Name", "Email", "Status", "Created at"]
+}

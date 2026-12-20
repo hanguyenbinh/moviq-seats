@@ -1,0 +1,12 @@
+# Override for Playwright: docker compose -f docker-compose.yml -f docker-compose.e2e.yml up -d --build --wait
+name: seats-e2e
+
+services:
+  migrate:
+    environment: { NODE_ENV: e2e, RATE_LIMIT_PROFILE: e2e }
+  api:
+    environment: { NODE_ENV: e2e, RATE_LIMIT_PROFILE: e2e }
+  worker:
+    environment: { NODE_ENV: e2e, RATE_LIMIT_PROFILE: e2e }
+  web:
+    environment: { RATE_LIMIT_PROFILE: e2e }

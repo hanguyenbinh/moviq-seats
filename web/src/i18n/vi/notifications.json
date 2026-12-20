@@ -1,0 +1,12 @@
+{
+  "confirmed": "Bạn đã được xác nhận tham dự “{eventTitle}” vào {startsAt}.",
+  "waitlisted": "Bạn đang trong danh sách chờ của “{eventTitle}”, vị trí {position, number}.",
+  "promoted": "Bạn đã được chuyển lên: giờ bạn có chỗ tại “{eventTitle}” vào {startsAt}.",
+  "removedByAdmin": "Quản trị viên đã xóa bạn khỏi “{eventTitle}”.",
+  "eventCancelled": "“{eventTitle}” vào {startsAt} đã bị hủy.",
+  "bell": "{count, plural, =0 {Thông báo} other {Thông báo, # chưa đọc}}",
+  "empty": "Bạn chưa có thông báo nào.",
+  "markRead": "Đánh dấu đã đọc",
+  "markAllRead": "Đánh dấu tất cả đã đọc",
+  "loadMore": "Xem thêm"
+}

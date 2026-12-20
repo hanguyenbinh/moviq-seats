@@ -1,0 +1,23 @@
+{
+  "required": "Trường này là bắt buộc.",
+  "string": "Phải là văn bản.",
+  "minLength": "Tối thiểu {min, number} ký tự.",
+  "maxLength": "Tối đa {max, number} ký tự.",
+  "email": "Email không hợp lệ.",
+  "uuid": "Mã không hợp lệ.",
+  "integer": "Phải là số nguyên.",
+  "min": "Tối thiểu là {min, number}.",
+  "max": "Tối đa là {max, number}.",
+  "oneOf": "Giá trị không được phép.",
+  "dateTime": "Ngày giờ không hợp lệ.",
+  "maxFuture": "Phải trong vòng {days, number} ngày tới.",
+  "passwordBytes": "Mật khẩu quá dài.",
+  "arraySize": "Chọn từ {min, number} đến {max, number} mục.",
+  "unique": "Các mục không được trùng.",
+  "unknownField": "Trường này không được phép.",
+  "atLeastOneField": "Hãy thay đổi ít nhất một trường.",
+  "malformedJson": "Nội dung yêu cầu không phải JSON hợp lệ.",
+  "cursor": "Liên kết trang không hợp lệ.",
+  "sort": "Kiểu sắp xếp không được phép.",
+  "keyFormat": "Khóa thử lại không hợp lệ."
+}

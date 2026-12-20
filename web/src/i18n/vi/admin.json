@@ -1,0 +1,307 @@
+{
+  "title": "Quản trị",
+  "nav": {
+    "label": "Các mục quản trị",
+    "dashboard": "Tổng quan",
+    "users": "Người dùng",
+    "events": "Sự kiện",
+    "messages": "Tin nền",
+    "audit": "Nhật ký kiểm toán"
+  },
+  "deletedUser": "Người dùng đã xóa",
+  "requestId": "Mã yêu cầu: {id}",
+  "exportNarrow": "Hãy thu hẹp bộ lọc rồi thử lại.",
+  "saved": "Đã lưu.",
+  "state": {
+    "loading": "Đang tải…",
+    "empty": "Chưa có gì để hiển thị.",
+    "retry": "Thử lại"
+  },
+  "filters": {
+    "label": "Bộ lọc",
+    "any": "Tất cả",
+    "apply": "Áp dụng bộ lọc",
+    "clear": "Xóa bộ lọc"
+  },
+  "table": {
+    "pagination": "Phân trang",
+    "selectAll": "Chọn tất cả các dòng trên trang này",
+    "selectRow": "Chọn {name}",
+    "selected": "Đã chọn {count, number}",
+    "pageInfo": "Trang {page, number} / {pages, number} · tổng {total, number}",
+    "prev": "Trang trước",
+    "next": "Trang sau",
+    "pageSize": "Số dòng mỗi trang",
+    "loadMore": "Tải thêm"
+  },
+  "drawer": {
+    "close": "Đóng bảng"
+  },
+  "conflict": {
+    "banner": "Bản ghi này vừa được người khác thay đổi. Hãy tải lại để xem giá trị hiện tại.",
+    "reload": "Tải lại"
+  },
+  "bulk": {
+    "label": "Thao tác cho các dòng đã chọn",
+    "done": "Đã xử lý xong {count, number} mục.",
+    "partial": "{ok, number} thành công, {failed, number} thất bại: {reasons}",
+    "tooMany": "Chỉ chọn tối đa {max, number} dòng cho thao tác này."
+  },
+  "export": {
+    "button": "Xuất CSV",
+    "done": "Đã tải xuống tệp CSV."
+  },
+  "dashboard": {
+    "title": "Tổng quan",
+    "usersHeading": "Người dùng",
+    "eventsHeading": "Sự kiện",
+    "registrationsHeading": "Đăng ký",
+    "messagesHeading": "Tin nền",
+    "totalUsers": "Tổng số người dùng",
+    "activeUsers": "Người dùng đang hoạt động",
+    "disabledUsers": "Người dùng bị vô hiệu hóa",
+    "upcomingEvents": "Sự kiện sắp diễn ra",
+    "pastEvents": "Sự kiện đã qua",
+    "cancelledEvents": "Sự kiện đã hủy",
+    "fullEvents": "Sự kiện đã đầy",
+    "waitlistEvents": "Sự kiện có danh sách chờ",
+    "confirmedSpots": "Chỗ đã xác nhận",
+    "waitlistedSpots": "Chỗ đang chờ",
+    "signupsToday": "Lượt đăng ký hôm nay",
+    "closestToFull": "Sự kiện sắp đầy nhất",
+    "fillRate": "Đã đầy {rate, number, percent}",
+    "pending": "Tin đang chờ",
+    "failed": "Tin thất bại",
+    "viewMessages": "Xem tin nền"
+  },
+  "users": {
+    "title": "Người dùng",
+    "new": "Thêm người dùng",
+    "filters": {
+      "q": "Tìm theo tên hoặc email",
+      "role": "Vai trò",
+      "status": "Trạng thái",
+      "createdFrom": "Tạo từ ngày",
+      "createdTo": "Tạo đến ngày"
+    },
+    "role": {
+      "USER": "Người dùng",
+      "ADMIN": "Quản trị viên"
+    },
+    "status": {
+      "ACTIVE": "Đang hoạt động",
+      "DISABLED": "Bị vô hiệu hóa",
+      "DELETED": "Đã xóa"
+    },
+    "col": {
+      "name": "Tên",
+      "email": "Email",
+      "role": "Vai trò",
+      "status": "Trạng thái",
+      "createdAt": "Ngày tạo"
+    },
+    "bulk": {
+      "disable": "Vô hiệu hóa",
+      "enable": "Kích hoạt",
+      "delete": "Xóa"
+    },
+    "confirm": {
+      "disable": {
+        "title": "Vô hiệu hóa {count, number} người dùng?",
+        "message": "{names} sẽ không thể đăng nhập nữa.",
+        "confirm": "Vô hiệu hóa"
+      },
+      "enable": {
+        "title": "Kích hoạt {count, number} người dùng?",
+        "message": "{names} sẽ có thể đăng nhập lại.",
+        "confirm": "Kích hoạt"
+      },
+      "delete": {
+        "title": "Xóa {count, number} người dùng?",
+        "message": "{names} sẽ bị ẩn danh và mất chỗ ở các sự kiện chưa diễn ra. Không thể hoàn tác.",
+        "confirm": "Xóa"
+      },
+      "reset": {
+        "title": "Đặt lại mật khẩu của {name}?",
+        "message": "{name} phải đổi mật khẩu tạm ở lần đăng nhập tới và bị đăng xuất khỏi mọi thiết bị.",
+        "confirm": "Đặt lại mật khẩu"
+      }
+    },
+    "done": {
+      "disable": "Đã vô hiệu hóa người dùng.",
+      "enable": "Đã kích hoạt người dùng.",
+      "delete": "Đã xóa người dùng.",
+      "create": "Đã tạo người dùng.",
+      "reset": "Đã đặt lại mật khẩu."
+    },
+    "drawer": {
+      "titleEdit": "Sửa người dùng",
+      "titleCreate": "Thêm người dùng",
+      "name": "Tên",
+      "email": "Email",
+      "role": "Vai trò",
+      "temporaryPassword": "Mật khẩu tạm",
+      "save": "Lưu thay đổi",
+      "create": "Tạo người dùng",
+      "disable": "Vô hiệu hóa người dùng",
+      "enable": "Kích hoạt người dùng",
+      "delete": "Xóa người dùng",
+      "reset": "Đặt lại mật khẩu",
+      "deletedNote": "Người dùng này đã bị xóa. Dữ liệu đã được ẩn danh và không thể thay đổi.",
+      "registrations": "Đăng ký",
+      "noRegistrations": "Người dùng này chưa có đăng ký nào.",
+      "colEvent": "Sự kiện",
+      "colStatus": "Trạng thái",
+      "colCreated": "Đăng ký lúc"
+    }
+  },
+  "events": {
+    "title": "Sự kiện",
+    "new": "Thêm sự kiện",
+    "filters": {
+      "q": "Tìm theo tiêu đề",
+      "status": "Trạng thái",
+      "from": "Bắt đầu từ ngày",
+      "to": "Bắt đầu đến ngày",
+      "organizerId": "Mã người tổ chức",
+      "full": "Chỉ sự kiện đã đầy",
+      "hasWaitlist": "Chỉ sự kiện có danh sách chờ",
+      "upcoming": "Sắp diễn ra",
+      "past": "Đã qua",
+      "cancelled": "Chỉ sự kiện đã hủy"
+    },
+    "state": {
+      "SCHEDULED": "Đã lên lịch",
+      "CANCELLED": "Đã hủy"
+    },
+    "col": {
+      "title": "Tiêu đề",
+      "startsAt": "Bắt đầu",
+      "organizer": "Người tổ chức",
+      "seats": "Chỗ",
+      "waitlist": "Danh sách chờ",
+      "status": "Trạng thái",
+      "fillRate": "Tỷ lệ lấp đầy"
+    },
+    "bulk": {
+      "cancel": "Hủy sự kiện"
+    },
+    "confirm": {
+      "cancel": {
+        "title": "Hủy {count, number} sự kiện?",
+        "message": "{names}: mọi người đã đăng ký sẽ được thông báo và không nhận thêm đăng ký mới.",
+        "confirm": "Hủy sự kiện"
+      }
+    },
+    "done": {
+      "promoted": "Đã lưu. Được chuyển từ danh sách chờ lên: {names}.",
+      "cancel": "Đã hủy sự kiện.",
+      "create": "Đã tạo sự kiện."
+    },
+    "drawer": {
+      "titleEdit": "Sửa sự kiện",
+      "titleCreate": "Thêm sự kiện",
+      "title": "Tiêu đề",
+      "startsAt": "Bắt đầu lúc",
+      "capacity": "Số chỗ",
+      "organizerId": "Mã người tổ chức",
+      "organizer": "Người tổ chức",
+      "counts": "{confirmed, number} đã xác nhận, {waitlisted, number} đang chờ",
+      "save": "Lưu thay đổi",
+      "create": "Tạo sự kiện",
+      "cancel": "Hủy sự kiện"
+    }
+  },
+  "registrations": {
+    "title": "Đăng ký",
+    "promotions": "Lịch sử chuyển lên",
+    "statusPosition": "{status} #{position, number}",
+    "status": {
+      "CONFIRMED": "Đã xác nhận",
+      "WAITLISTED": "Đang chờ",
+      "CANCELLED": "Đã hủy"
+    },
+    "filters": {
+      "q": "Tìm theo tên hoặc email",
+      "status": "Trạng thái đăng ký"
+    },
+    "col": {
+      "name": "Tên",
+      "email": "Email",
+      "status": "Trạng thái",
+      "createdAt": "Đăng ký lúc",
+      "reason": "Lý do",
+      "promotedAt": "Chuyển lên lúc",
+      "actions": "Thao tác"
+    },
+    "remove": {
+      "label": "Gỡ {name}"
+    },
+    "bulk": {
+      "remove": "Gỡ các mục đã chọn"
+    },
+    "confirm": {
+      "remove": {
+        "title": "Gỡ {count, number} người tham dự?",
+        "message": "{names} sẽ mất chỗ. Nếu một chỗ đã xác nhận được giải phóng, người đứng đầu danh sách chờ sẽ nhận chỗ đó.",
+        "confirm": "Gỡ"
+      }
+    },
+    "add": {
+      "label": "Mã người dùng cần thêm",
+      "button": "Thêm người dùng"
+    },
+    "done": {
+      "remove": "Đã gỡ người tham dự.",
+      "removePromoted": "Đã gỡ người tham dự. Người kế tiếp trong danh sách chờ đã được chuyển lên.",
+      "addConfirmed": "Đã thêm người dùng: đã xác nhận.",
+      "addWaitlisted": "Đã thêm người dùng vào danh sách chờ, vị trí {position, number}."
+    }
+  },
+  "messages": {
+    "title": "Tin nền",
+    "filters": {
+      "status": "Trạng thái",
+      "consumer": "Bên xử lý",
+      "type": "Loại",
+      "from": "Phát sinh từ ngày",
+      "to": "Phát sinh đến ngày"
+    },
+    "status": {
+      "pending": "Đang chờ",
+      "delivered": "Đã gửi",
+      "dead": "Thất bại"
+    },
+    "col": {
+      "type": "Loại",
+      "consumer": "Bên xử lý",
+      "aggregateId": "Bản ghi",
+      "occurredAt": "Phát sinh lúc",
+      "attempts": "Số lần thử",
+      "lastError": "Lỗi gần nhất",
+      "status": "Trạng thái",
+      "actions": "Thao tác"
+    },
+    "retry": "Thử lại",
+    "retried": "Tin sẽ được gửi lại."
+  },
+  "audit": {
+    "title": "Nhật ký kiểm toán",
+    "filters": {
+      "actorId": "Mã quản trị viên",
+      "action": "Hành động",
+      "targetType": "Loại đối tượng",
+      "targetId": "Mã đối tượng",
+      "from": "Từ ngày",
+      "to": "Đến ngày"
+    },
+    "col": {
+      "createdAt": "Thời điểm",
+      "actor": "Quản trị viên",
+      "action": "Hành động",
+      "target": "Đối tượng",
+      "change": "Trước → sau",
+      "requestId": "Yêu cầu"
+    }
+  }
+}

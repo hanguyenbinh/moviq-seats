@@ -1,0 +1,68 @@
+name: seats
+
+x-api: &api
+  build: ./api
+  image: seats-api:local
+  env_file:
+    - .env.example
+    - { path: .env, required: false }
+  environment:
+    NODE_ENV: ${SEATS_NODE_ENV:-demo}
+    PORT: '3000'
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_healthy }
+
+services:
+  db:
+    image: postgres:16
+    command: ['postgres', '-c', 'max_connections=150']
+    environment:
+      POSTGRES_USER: seats
+      POSTGRES_PASSWORD: seats
+      POSTGRES_DB: seats
+    volumes: ['db-data:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U seats -d seats']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7
+    command: ['redis-server', '--maxmemory', '256mb', '--maxmemory-policy', 'noeviction', '--appendonly', 'no']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    <<: *api
+    command: ['node', 'dist/migrate.js']
+    restart: 'no'
+
+  api:
+    <<: *api
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    deploy: { replicas: 2 }
+
+  worker:
+    <<: *api
+    command: ['node', 'dist/worker.js']
+    healthcheck: { disable: true }
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    deploy: { replicas: 2 }
+
+  web:
+    build: { context: ., dockerfile: web/Dockerfile }
+    environment:
+      RATE_LIMIT_PROFILE: ${RATE_LIMIT_PROFILE:-default}
+    ports: ['127.0.0.1:8080:80']
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  db-data:

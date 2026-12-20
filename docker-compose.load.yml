@@ -1,0 +1,54 @@
+# Override for k6 runs, driven by scripts/load-run.mjs (R§18).
+name: seats-load
+
+x-load-env: &load-env
+  NODE_ENV: load
+  RATE_LIMIT_PROFILE: ${LOAD_PROFILE:-load}
+
+x-k6: &k6
+  image: grafana/k6:latest
+  profiles: ['k6']
+  volumes: ['./load:/load:ro', 'load-data:/load-data:ro']
+  environment: { BASE_URL: 'http://172.30.0.10' }
+
+services:
+  db:
+    volumes: ['./load:/load:ro']
+  migrate:
+    environment: *load-env
+  api:
+    environment: *load-env
+    volumes: ['load-data:/load-data']
+  worker:
+    environment: *load-env
+  web:
+    environment: { RATE_LIMIT_PROFILE: '${LOAD_PROFILE:-load}' }
+    networks:
+      default: {}
+      loadnet: { ipv4_address: 172.30.0.10 }
+  k6:
+    <<: *k6
+    networks: { loadnet: { ipv4_address: 172.30.0.20 } }
+  k6-ip1:
+    <<: *k6
+    networks: { loadnet: { ipv4_address: 172.30.0.21 } }
+  k6-ip2:
+    <<: *k6
+    networks: { loadnet: { ipv4_address: 172.30.0.22 } }
+  k6-ip3:
+    <<: *k6
+    networks: { loadnet: { ipv4_address: 172.30.0.23 } }
+  k6-ip4:
+    <<: *k6
+    networks: { loadnet: { ipv4_address: 172.30.0.24 } }
+  k6-ip5:
+    <<: *k6
+    networks: { loadnet: { ipv4_address: 172.30.0.25 } }
+
+networks:
+  loadnet:
+    ipam:
+      config: [{ subnet: 172.30.0.0/24 }]
+
+volumes:
+  load-data:
